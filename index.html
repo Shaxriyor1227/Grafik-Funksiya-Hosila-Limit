@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grafik → Funksiya → Hosila → Limit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ══ HEADER ══════════════════════════════════════ -->
+  <header>
+    <div class="label">// Math Analyzer</div>
+    <h1>Grafik → Funksiya → Hosila → Limit</h1>
+    <p>Nuqtalardan funksiya toping, hosilasini hisoblang, limitini aniqlang</p>
+  </header>
+
+  <!-- ══ MAIN LAYOUT ══════════════════════════════════ -->
+  <div class="layout">
+
+    <!-- ── LEFT COLUMN ────────────────────────────── -->
+    <div class="left-col">
+
+      <!-- Nuqtalar paneli -->
+      <div class="panel">
+        <div class="panel-title">// Nuqtalarni kiriting</div>
+
+        <!-- Funksiya turi -->
+        <div class="type-selector">
+          <div class="type-btn active" onclick="setType('linear', this)">Chiziqli</div>
+          <div class="type-btn"        onclick="setType('poly',   this)">Kvadrat</div>
+          <div class="type-btn"        onclick="setType('exp',    this)">Expo</div>
+        </div>
+
+        <!-- Ustun sarlavhalari -->
+        <div class="col-labels">
+          <div></div>
+          <div class="col-label">X</div>
+          <div class="col-label">Y</div>
+          <div></div>
+        </div>
+
+        <!-- Nuqtalar ro'yxati -->
+        <div class="points-list" id="pointsList"></div>
+
+        <!-- Tugmalar -->
+        <button class="btn btn-add"   onclick="addPoint()">+ Nuqta qo'shish</button>
+        <button class="btn btn-calc"  onclick="calculate()">▶ Hisoblash</button>
+        <button class="btn btn-clear" onclick="clearAll()">✕ Tozalash</button>
+      </div>
+
+      <!-- Hosila probe paneli (hisoblashdan keyin ko'rinadi) -->
+      <div class="panel" id="probePanel" style="display:none">
+        <div class="panel-title">// Nuqtadagi hosila</div>
+        <div class="x-probe">
+          <label>x =</label>
+          <input
+            type="number"
+            id="xProbe"
+            placeholder="masalan: 3"
+            step="any"
+            oninput="probeDerivative()"
+          />
+        </div>
+        <div id="probeResult"></div>
+      </div>
+
+      <!-- Limit paneli (hisoblashdan keyin ko'rinadi) -->
+      <div class="panel" id="limitPanel" style="display:none">
+        <div class="panel-title">// Limit — Kelajakdagi Y</div>
+
+        <p class="limit-desc">
+          lim<sub>x→a</sub> f(x) — x qiymati
+          <strong style="color:var(--accent)">a</strong> ga intilganda<br>
+          funksiya qanday Y ga yaqinlashadi?
+        </p>
+
+        <!-- Limit yozuvi / kiritish -->
+        <div class="limit-notation">
+          <span class="lim-word">lim</span>
+          <span class="lim-arrow">x→</span>
+          <input
+            type="number"
+            id="limitXInput"
+            placeholder="a"
+            step="any"
+          />
+          <span class="lim-equals">f(x) =</span>
+          <span id="limitAnswer">?</span>
+        </div>
+
+        <!-- Yo'nalish tanlash -->
+        <div class="limit-dir-selector">
+          <div class="type-btn active" onclick="setLimDir('both',  this)">Ikki tomon</div>
+          <div class="type-btn"        onclick="setLimDir('left',  this)">Sol (x→a⁻)</div>
+          <div class="type-btn"        onclick="setLimDir('right', this)">O'ng (x→a⁺)</div>
+          <div class="type-btn"        onclick="setLimDir('inf',   this)">x→+∞</div>
+        </div>
+
+        <button class="btn btn-calc" style="margin-bottom:0" onclick="calcLimit()">
+          ⟹ Limitni Hisobla
+        </button>
+
+        <div id="limitResult" style="margin-top:12px"></div>
+      </div>
+
+    </div><!-- /left-col -->
+
+    <!-- ── RIGHT COLUMN ───────────────────────────── -->
+    <div class="right-col">
+
+      <!-- Natijalar paneli -->
+      <div class="panel" id="resultsPanel">
+        <div class="panel-title">// Natijalar</div>
+        <div class="empty-state">
+          Nuqtalar kiriting va "Hisoblash" bosing...
+        </div>
+      </div>
+
+      <!-- Grafik paneli -->
+      <div class="panel">
+        <div class="panel-title">// Grafik</div>
+        <canvas id="graph" height="360"></canvas>
+
+        <div class="legend">
+          <div class="legend-item">
+            <div class="leg-dot" style="background:#00d4ff"></div>
+            Kiritilgan nuqtalar
+          </div>
+          <div class="legend-item">
+            <div class="leg-line" style="background:#ff6b35"></div>
+            f(x) funksiya
+          </div>
+          <div class="legend-item">
+            <div class="leg-dash" style="border-color:#10b981"></div>
+            f'(x) hosila
+          </div>
+          <div class="legend-item">
+            <div class="leg-dot" style="background:#f59e0b"></div>
+            Min / Maks nuqta
+          </div>
+        </div>
+
+        <div class="canvas-hint">
+          Qizil — f(x) &nbsp;|&nbsp;
+          Yashil punktir — f'(x) &nbsp;|&nbsp;
+          Sariq — kritik nuqta
+        </div>
+      </div>
+
+    </div><!-- /right-col -->
+
+  </div><!-- /layout -->
+
+</div><!-- /container -->
+
+<script src="app.js"></script>
+</body>
+</html>
